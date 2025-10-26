@@ -1,0 +1,44 @@
+Java Spring Boot Assignment: API Development
+
+
+Create a POST API endpoint in Java that processes JSON input data and returns a response based on specific validation and comparison rules.
+
+Requirements:
+
+1. Endpoint Specification:
+   - Implement a POST API that accepts a JSON payload with the following structure:
+     {
+       "input1": "string",
+       "input2": "string"
+     }
+   - The input1 and input2 fields are mandatory and must not be blank.
+
+2. Processing Logic:
+   - Whitespace Removal: Strip any whitespace from both input1 and input2.
+   - Keyword Removal: Remove occurrences of the keywords "pvt" and "ltd" (case-insensitive).
+   - Validation: Ensure that neither input1 nor input2 is empty after whitespace and keyword removal.
+   - Comparison: Compare the processed values of input1 and input2. If they are equal, return a JSON response indicating success; otherwise, indicate failure.
+
+3. Response Format:
+
+   - If input1 and input2 match after processing, return:
+     {
+       "matchResult": true
+     }
+     
+   - If they do not match or if the inputs are invalid (empty), return:
+     {
+       "matchResult": false
+     }
+
+Sample Input and Output:
+
+- Input:
+  {
+    "input1": "TCS",
+    "input2": "TCS Pvt Ltd"
+  }
+- Output:
+  {
+    "matchResult": true
+  }
